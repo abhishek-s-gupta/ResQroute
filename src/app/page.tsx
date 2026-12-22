@@ -9,8 +9,6 @@ import {
   Ambulance,
   MapPin,
   ArrowRight,
-  Database,
-  GitBranch,
   Play,
   Pause,
   Plus,
@@ -163,9 +161,6 @@ export default function HomePage() {
           </div>
           <span className="font-bold text-lg tracking-tight text-slate-900">
             ResQRoute
-          </span>
-          <span className="hidden sm:inline-block px-2 py-0.5 text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200 rounded-md">
-            v1.0 (Mumbai Hackathon)
           </span>
         </div>
 
@@ -325,23 +320,6 @@ export default function HomePage() {
           </button>
         </div>
       </main>
-
-      {/* Footer */}
-      <footer className="border-t border-slate-200 bg-white px-6 py-2.5">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-          <span>
-            Hackathon Prototype • Uses synthetic Mumbai hospital, ambulance, and patient data.
-          </span>
-          <div className="flex items-center gap-4">
-            <span className="inline-flex items-center gap-1">
-              <Database className="w-3.5 h-3.5" /> PostgreSQL
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <GitBranch className="w-3.5 h-3.5" /> GitHub
-            </span>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

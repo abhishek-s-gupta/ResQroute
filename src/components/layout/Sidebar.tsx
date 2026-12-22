@@ -69,12 +69,6 @@ export function Sidebar({ locale }: { locale: Locale }) {
           );
         })}
       </nav>
-
-      {/* Synthetic Data Notice */}
-      <div className="p-4 border-t border-slate-800 text-[11px] text-slate-400">
-        <div className="font-medium text-slate-300">Simulation Mode</div>
-        <div className="mt-0.5">Synthetic Mumbai hospital, ambulance & patient data.</div>
-      </div>
     </aside>
   );
 }
