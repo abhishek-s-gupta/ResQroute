@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Bell, Search, Globe, UserCheck, Radio } from 'lucide-react';
+import Link from 'next/link';
+import { Bell, Search, Globe, UserCheck, Radio, ArrowLeft } from 'lucide-react';
 import { Locale, t } from '@/lib/i18n';
 
 interface NotificationItem {
@@ -61,8 +62,15 @@ export function TopNav({
 
   return (
     <header className="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between shrink-0">
-      {/* Global Search */}
+      {/* Back Arrow + Global Search */}
       <div className="flex items-center gap-3 w-full max-w-md">
+        <Link
+          href="/"
+          title="Back to Portal"
+          className="p-1.5 rounded-md border border-slate-200 text-slate-600 hover:bg-slate-50 shrink-0"
+        >
+          <ArrowLeft className="w-4 h-4" />
+        </Link>
         <div className="relative w-full">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input

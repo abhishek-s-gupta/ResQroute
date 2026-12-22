@@ -33,12 +33,14 @@ export function ResQMap({
   markers = [],
   routes = [],
   height = '420px',
+  tileUrl = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
 }: {
   center?: [number, number];
   zoom?: number;
   markers?: MapMarker[];
   routes?: MapRoute[];
   height?: string;
+  tileUrl?: string;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<import('leaflet').Map | null>(null);
@@ -59,10 +61,15 @@ export function ResQMap({
         zoomControl: true,
       });
 
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      L.tileLayer(tileUrl, {
         attribution: '&copy; OpenStreetMap contributors',
         maxZoom: 19,
       }).addTo(map);
+
+      const tilePane = map.getPane('tilePane');
+      if (tilePane) {
+        tilePane.style.filter = 'grayscale(20%) brightness(1.03) contrast(0.95)';
+      }
 
       const group = L.layerGroup().addTo(map);
       mapRef.current = map;
