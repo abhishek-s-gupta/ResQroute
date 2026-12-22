@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ResQRoute
 
-## Getting Started
+Emergency response and hospital coordination prototype built with Next.js, PostgreSQL, Drizzle ORM, Leaflet, and OSRM.
 
-First, run the development server:
+The goal is to coordinate multi-patient emergency incidents across dispatchers, hospitals, ambulance crews, and families using verified hospital readiness and live road routing.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Dashboards
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- `/` — Portal entry and live Andheri, Mumbai demo map
+- `/dispatcher` — Control center, multi-patient incident management, hospital matching, and fleet tracking
+- `/hospital` — Live ICU/ER/ventilator readiness updates and incoming pre-alert queue (accept or reject with reason)
+- `/ambulance` — Mobile-first crew view with OSRM routing, GPS simulation, and 1-tap Golden Hour status updates
+- `/track/[token]` — Read-only family tracking view (demo token: `TRK-ANDHERI-P1`)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js (App Router, TypeScript)
+- Tailwind CSS & Lucide Icons
+- PostgreSQL + Drizzle ORM + Zod
+- Leaflet + OpenStreetMap + OSRM (`router.project-osrm.org`)
 
-## Learn More
+## Local Setup
 
-To learn more about Next.js, take a look at the following resources:
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. Copy `.env.example` to `.env` and add your PostgreSQL connection string:
+   ```bash
+   cp .env.example .env
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. Push the schema and seed the synthetic Mumbai dataset:
+   ```bash
+   npm run db:push
+   npm run db:seed
+   ```
 
-## Deploy on Vercel
+4. Start the dev server:
+   ```bash
+   npm run dev
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Notes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- All hospital, ambulance, and patient records in the seed script are synthetic Mumbai data for demo purposes.
+- Stale (>30 mins) or unknown hospital resources are never treated as available during matching.
