@@ -1,7 +1,5 @@
 import { subscribeEvents } from '@/lib/events';
 
-export const dynamic = 'force-dynamic';
-
 export async function GET() {
   const encoder = new TextEncoder();
   let unsubscribe: (() => void) | null = null;

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { Suspense, useState } from 'react';
 import { Sidebar } from './Sidebar';
 import { TopNav } from './TopNav';
 import { Locale } from '@/lib/i18n';
@@ -18,7 +18,9 @@ export function AppShell({
 
   return (
     <div className="min-h-screen flex bg-slate-50 text-slate-900">
-      <Sidebar locale={locale} />
+      <Suspense fallback={<div className="w-64 bg-[#0f172a] shrink-0" />}>
+        <Sidebar locale={locale} />
+      </Suspense>
       <div className="flex-1 flex flex-col min-w-0">
         <TopNav
           locale={locale}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -17,6 +17,14 @@ import { AppShell } from '@/components/layout/AppShell';
 import { StatusBadge, SkeletonCard } from '@/components/ui/StatusBadge';
 
 export default function IncidentDetailPage() {
+  return (
+    <Suspense fallback={<AppShell><SkeletonCard rows={5} /></AppShell>}>
+      <IncidentDetailContent />
+    </Suspense>
+  );
+}
+
+function IncidentDetailContent() {
   const params = useParams();
   const incidentId = Number(params.id);
 
